@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10213d">
+<meta name="description" content="Тёплая интерактивная новогодняя открытка — впиши имя и отправь поздравление близким.">
+<title>С Новым годом! — открытка</title>
+<style>
+:root{--night:#0c1830;--blue:#17345a;--gold:#ffd98b;--cream:#fff5df;--ink:#563b36;--red:#c9484b}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:#fff;background:radial-gradient(ellipse at 50% 0%,#345b83 0,#172d4e 38%,#091326 100%);font-family:Georgia,'Times New Roman',serif;overflow-x:hidden}
+.snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:5}
+.flake{position:absolute;top:-12px;color:#fff;opacity:.8;animation:fall linear infinite;text-shadow:0 0 8px #fff}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+.wrap{width:min(940px,100%);margin:auto;padding:24px 18px 50px;position:relative;z-index:1}
+.topline{text-align:center;color:#ffe4a9;letter-spacing:.18em;text-transform:uppercase;font:600 11px Arial,sans-serif;margin:8px 0 18px}
+.hero{text-align:center;padding:12px 8px 20px}
+.eyebrow{display:inline-block;border:1px solid #ffffff45;border-radius:99px;padding:8px 14px;color:#ffe6b6;font:12px Arial,sans-serif;letter-spacing:.12em;background:#ffffff0c}
+h1{font-size:clamp(44px,9vw,82px);line-height:.98;margin:20px 0 10px;color:#fff0cb;text-shadow:0 4px 0 #9a633e,0 10px 28px #0008;font-weight:700}
+.subtitle{font:16px/1.5 Arial,sans-serif;color:#d9e7f5;margin:0 auto;max-width:560px}
+.scene{display:grid;grid-template-columns:.85fr 1.15fr;gap:18px;align-items:stretch;margin:18px auto 0;max-width:820px}
+.art{min-height:440px;border-radius:26px;position:relative;overflow:hidden;background:linear-gradient(160deg,#244c71,#0b1b32 72%);border:1px solid #ffffff35;box-shadow:0 18px 45px #0005}
+.moon{position:absolute;right:22px;top:24px;width:66px;height:66px;border-radius:50%;background:#fff0c4;box-shadow:0 0 35px #ffe5a1}
+.tree{position:absolute;bottom:38px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:150px solid transparent;border-right:150px solid transparent;border-bottom:310px solid #174d45;filter:drop-shadow(0 12px 8px #0005)}
+.tree:before,.tree:after{content:"";position:absolute;left:-125px;border-left:125px solid transparent;border-right:125px solid transparent;border-bottom:230px solid #206452;top:75px}
+.tree:after{left:-95px;border-left:95px solid transparent;border-right:95px solid transparent;border-bottom:165px solid #28745a;top:155px}
+.trunk{position:absolute;bottom:18px;left:calc(50% - 22px);width:44px;height:65px;background:#8c5737;border-radius:5px}
+.star{position:absolute;top:-35px;left:-19px;color:#ffd76c;font-size:42px;text-shadow:0 0 20px #ffcf5e}
+.bauble{position:absolute;width:15px;height:15px;border-radius:50%;background:#f3b94e;box-shadow:0 0 12px #ffe5a1}
+.b1{left:-70px;top:95px}.b2{left:35px;top:145px;background:#d95758}.b3{left:-30px;top:215px;background:#e9e0c4}.b4{left:80px;top:245px;background:#d95758}.b5{left:-95px;top:270px}
+.gift{position:absolute;bottom:22px;width:82px;height:58px;background:#b83f4c;border:3px solid #f0c779;border-radius:4px;box-shadow:0 8px 14px #0005}
+.gift:before{content:"";position:absolute;left:33px;top:-3px;width:12px;height:58px;background:#f2ce7a}
+.gift:after{content:"";position:absolute;left:24px;top:-14px;width:30px;height:16px;border:5px solid #f2ce7a;border-radius:50% 50% 0 50%;transform:rotate(12deg)}
+.g1{left:14px}.g2{right:15px;bottom:28px;background:#2b765e;transform:scale(.8)}
+.snowbank{position:absolute;bottom:-30px;left:-10%;width:120%;height:95px;background:#edf5f8;border-radius:50% 50% 0 0}
+.lantern{position:absolute;top:0;left:0;right:0;height:55px;background:repeating-linear-gradient(100deg,transparent 0 65px,#f6d28c 66px 68px,transparent 69px 100px)}
+.lantern span{position:absolute;top:28px;width:13px;height:20px;border-radius:50%;background:#ffe18a;box-shadow:0 0 22px 8px #ffd36b99}
+.lantern span:nth-child(1){left:12%}.lantern span:nth-child(2){left:38%;top:12px}.lantern span:nth-child(3){left:68%}.lantern span:nth-child(4){left:90%;top:15px}
+.card{background:linear-gradient(145deg,#fff8e9,#f4d9aa);color:var(--ink);border-radius:26px;padding:clamp(22px,4vw,38px);box-shadow:0 18px 45px #0006;position:relative;border:7px solid #fff0d0;outline:1px dashed #d7a96b;outline-offset:-15px}
+.card:before{content:"✦  ✧  ✦";display:block;text-align:center;color:#c58b4b;letter-spacing:12px;font-size:20px;margin-bottom:12px}
+.card h2{text-align:center;font-size:31px;color:#9e4145;margin:0 0 18px}
+.name-label{display:block;font:700 12px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#946b4c;margin:0 0 7px}
+input{width:100%;border:1px solid #d9b985;background:#fffdf8;border-radius:12px;padding:13px 14px;font:16px Arial,sans-serif;color:#513a34;outline:none}
+input:focus{border-color:#b66c4e;box-shadow:0 0 0 3px #b66c4e22}
+.greeting{font-size:19px;line-height:1.65;text-align:center;min-height:205px;margin:20px 0 12px}
+.greeting strong{color:#a13f45}
+.from{text-align:center;color:#9b785a;font:italic 14px Arial,sans-serif;margin-top:14px}
+.controls{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin-top:18px}
+button{border:0;border-radius:99px;padding:12px 17px;font:700 13px Arial,sans-serif;cursor:pointer;transition:.2s}
+button:hover{transform:translateY(-2px);filter:brightness(1.06)}
+.primary{background:#a94149;color:#fff;box-shadow:0 5px 14px #a9414938}
+.secondary{background:#fff1d7;color:#744d3b;border:1px solid #dfbd8b}
+.note{text-align:center;color:#b8cce0;font:12px/1.5 Arial,sans-serif;margin:22px auto 0;max-width:600px}
+.footer{text-align:center;color:#8da6c0;font:11px Arial,sans-serif;margin-top:24px;letter-spacing:.08em}
+@media(max-width:700px){.scene{grid-template-columns:1fr}.art{min-height:270px}.tree{transform:translateX(-50%) scale(.68);transform-origin:bottom center;bottom:14px}.trunk{bottom:0}.greeting{min-height:0}.card{padding:25px 22px}.wrap{padding-top:15px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="snow" id="snow"></div>
+<main class="wrap">
+  <div class="topline">✧ маленькое новогоднее чудо ✧</div>
+  <header class="hero">
+    <div class="eyebrow">САМЫЕ ТЁПЛЫЕ ПОЖЕЛАНИЯ</div>
+    <h1>С Новым<br>годом!</h1>
+    <p class="subtitle">Пусть впереди будет больше поводов улыбаться, приятных встреч и настоящих чудес.</p>
+  </header>
+  <section class="scene">
+    <div class="art" aria-label="Новогодняя ёлка и подарки">
+      <div class="lantern"><span></span><span></span><span></span><span></span></div><div class="moon"></div>
+      <div class="tree"><div class="star">★</div><i class="bauble b1"></i><i class="bauble b2"></i><i class="bauble b3"></i><i class="bauble b4"></i><i class="bauble b5"></i></div>
+      <div class="trunk"></div><div class="gift g1"></div><div class="gift g2"></div><div class="snowbank"></div>
+    </div>
+    <div class="card">
+      <h2>Для тебя! ♡</h2>
+      <label class="name-label" for="person">Кому адресовано поздравление?</label>
+      <input id="person" maxlength="32" placeholder="Впиши имя..." autocomplete="off">
+      <div class="greeting" id="greeting" aria-live="polite">Дорогой друг!<br><br>От всей души поздравляю тебя с Новым годом! Желаю крепкого здоровья, душевного тепла, радости и исполнения самых заветных желаний. Пусть каждый день приносит хорошие новости, улыбки и маленькие чудеса! ✨</div>
+      <div class="from">С теплом и наилучшими пожеланиями ♥</div>
+      <div class="controls">
+        <button class="primary" id="next">Новое поздравление ✨</button>
+        <button class="secondary" id="copy">Скопировать текст</button>
+        <button class="secondary" id="share">Поделиться</button>
+      </div>
+    </div>
+  </section>
+  <p class="note">Впиши имя, выбери пожелание и отправь эту открытку близкому человеку. Хорошее настроение — лучший подарок! 🎁</p>
+  <div class="footer">СДЕЛАНО С УЛЫБКОЙ • С НОВЫМ ГОДОМ!</div>
+</main>
+<script>
+const wishes=[
+"Желаю крепкого здоровья, душевного тепла, радости и исполнения самых заветных желаний. Пусть каждый день приносит хорошие новости, улыбки и маленькие чудеса! ✨",
+"Пусть новый год откроет двери к большим возможностям! Желаю удачи во всех начинаниях, верных друзей рядом, любви, достатка и побольше счастливых моментов. 🥂",
+"Желаю, чтобы в доме всегда было уютно, на душе спокойно, а рядом были любимые люди. Пусть мечты сбываются, планы удаются, а поводов для радости становится всё больше! ❤️",
+"Пусть этот год будет ярким, добрым и незабываемым! Желаю энергии, вдохновения, приятных сюрпризов, путешествий и успеха во всём, за что возьмёшься. 🎄",
+"Желаю оставить всё плохое в прошлом, смело идти вперёд и чаще улыбаться. Пусть каждый месяц приносит что-то хорошее, а каждый день — повод сказать: «Как же здорово!» 😊",
+"Пусть исполняются даже самые смелые мечты! Желаю финансового благополучия, крепкого здоровья, семейного счастья и побольше волшебства в обычных днях. ⭐",
+"Желаю побольше отдыха, вкусных праздничных угощений, искреннего смеха и встреч с дорогими людьми. Пусть год будет лёгким, удачным и щедрым на подарки судьбы! 🎁",
+"Пусть рядом всегда будут те, кто поддержит и порадуется твоим успехам. Желаю мира, добра, любви, уверенности в себе и огромного счастья на весь год! ❄️",
+"Желаю, чтобы все дороги вели к успеху, все новости были хорошими, а все ожидания оправдывались. Пусть новый год станет одним из лучших! 🎉",
+"Пусть в новом году будет меньше тревог и больше поводов для гордости, меньше суеты и больше времени на себя и близких. Счастья, здоровья и благополучия! 💫"
+];
+let idx=0;
+const name=document.getElementById('person'), greeting=document.getElementById('greeting');
+function render(){const n=name.value.trim();greeting.innerHTML=(n?`<strong>${escapeHtml(n)}</strong>, поздравляю тебя!<br><br>`:'Дорогой друг!<br><br>')+wishes[idx]}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+name.addEventListener('input',render);
+document.getElementById('next').addEventListener('click',()=>{idx=(idx+1)%wishes.length;render()});
+function plain(){return (name.value.trim()?name.value.trim()+', поздравляю тебя!\n\n':'Дорогой друг!\n\n')+wishes[idx]+'\n\nС Новым годом!'}
+document.getElementById('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(plain());document.getElementById('copy').textContent='Скопировано ✓'}catch(e){alert(plain())}});
+document.getElementById('share').addEventListener('click',async()=>{if(navigator.share){try{await navigator.share({title:'Новогоднее поздравление',text:plain(),url:location.href})}catch(e){}}else{try{await navigator.clipboard.writeText(plain());alert('Текст поздравления скопирован. Вставь его в MAX!')}catch(e){alert(plain())}}});
+const snow=document.getElementById('snow');for(let i=0;i<42;i++){let f=document.createElement('span');f.className='flake';f.textContent=Math.random()>.5?'❄':'•';f.style.left=Math.random()*100+'%';f.style.fontSize=(8+Math.random()*14)+'px';f.style.animationDuration=(8+Math.random()*14)+'s';f.style.animationDelay=(-Math.random()*20)+'s';snow.appendChild(f)}
+render();
+</script>
+</body>
+</html>
